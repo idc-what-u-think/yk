@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySensi - FF Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #111827, #000000, #111827);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .sens-bar {
+            transition: width 0.3s ease;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%239CA3AF' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+        
+        input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+        
+        input[type="range"] {
+            cursor: pointer;
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+            background: #374151;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        input[type="range"].accent-red-500::-webkit-slider-thumb {
+            background: #ef4444;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+            
+            select, input {
+                font-size: 16px;
+            }
+        }
+        
+        select:focus, input:focus {
+            outline: 2px solid #f97316;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="p-3">
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-slate-700 via-gray-800 to-slate-700 rounded-2xl p-4 mb-4 shadow-2xl border border-gray-600">
+            <div class="flex items-center gap-2 mb-3">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"></path>
+                </svg>
+                <div>
+                    <h1 class="text-xl font-bold text-white">Free Fire Headshot Calculator</h1>
+                    <p class="text-white/90 text-xs">iPhone 13 MLNL3J/A • Japan Market • 60Hz Optimized</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <div class="bg-white/10 rounded p-2 backdrop-blur border border-white/20">
+                    <p class="text-xs text-white/80">Screen</p>
+                    <p class="text-sm font-bold text-white">6.1"</p>
+                </div>
+                <div class="bg-white/10 rounded p-2 backdrop-blur border border-white/20">
+                    <p class="text-xs text-white/80">Touch</p>
+                    <p class="text-sm font-bold text-white">120Hz</p>
+                </div>
+                <div class="bg-white/10 rounded p-2 backdrop-blur border border-white/20">
+                    <p class="text-xs text-white/80">Display</p>
+                    <p class="text-sm font-bold text-yellow-300">60Hz</p>
+                </div>
+                <div class="bg-white/10 rounded p-2 backdrop-blur border border-white/20">
+                    <p class="text-xs text-white/80">PPI</p>
+                    <p class="text-sm font-bold text-white">460</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hardware Analysis Banner -->
+        <div class="bg-gradient-to-r from-yellow-700/40 to-orange-700/40 border border-yellow-600/50 rounded-lg p-3 mb-4">
+            <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                    <h3 class="text-yellow-300 font-bold text-sm">Hardware-Specific Calibration</h3>
+                    <p class="text-yellow-200 text-xs">
+                        Standard iPhone 13 (NO ProMotion) • 60Hz refresh limits visual feedback • Compensated with 120Hz touch sampling + A15 Bionic processing
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-4">
+            
+            <!-- Settings Panel -->
+            <div class="md:col-span-2 space-y-3">
+                
+                <!-- Core Settings -->
+                <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+                    <h3 class="text-white font-bold mb-3 flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6m6-12l-5.2 3m-1.6 4L6 17m12 0l-5.2-3m-1.6-4L6 7"></path>
+                        </svg>
+                        Main Settings
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">Game Mode</label>
+                            <select id="mode" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="custom-room">🎯 Custom Room</option>
+                                <option value="clash-squad">⚔️ Clash Squad</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">Your Play Style</label>
+                            <select id="playStyle" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="aggressive" selected>🔥 Aggressive Rusher</option>
+                                <option value="balanced">⚖️ Balanced Player</option>
+                                <option value="sniper">🎯 Sniper Main</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">How You Play</label>
+                            <select id="fingerLayout" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="2" selected>👍 Two Fingers</option>
+                                <option value="3">✌️ Three Finger Claw</option>
+                                <option value="4">🤘 Four Finger Claw</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">Aim Speed</label>
+                            <select id="dragSpeed" class="w-full bg-gray-900 text-white border border-gray-600 rounded p-2 text-xs">
+                                <option value="slow">🐢 Slow & Steady</option>
+                                <option value="medium" selected>⚡ Medium Speed</option>
+                                <option value="fast">🚀 Fast Flicks</option>
+                                <option value="veryfast">💨 Lightning Fast</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+                    <h3 class="text-white font-bold mb-3 flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        </svg>
+                        Extra Tweaks
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <!-- Quick Weapon Switch -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-gray-300 text-xs font-medium">Fast Weapon Swap</label>
+                                <input type="checkbox" id="quickSwitch" checked class="w-4 h-4 accent-purple-500 cursor-pointer">
+                            </div>
+                            <p id="quickSwitchText" class="text-xs text-purple-400 mt-1">helps with quick AR to shotgun swaps</p>
+                        </div>
+
+                        <!-- Auto Headshot -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-gray-300 text-xs font-medium">Auto Headshot Boost</label>
+                                <input type="checkbox" id="autoHeadshot" class="w-4 h-4 accent-yellow-500 cursor-pointer">
+                            </div>
+                            <p id="autoHeadshotText" class="text-xs text-yellow-400 mt-1 hidden">drag upward for easy headshots</p>
+                        </div>
+
+                        <!-- Drag Shoot -->
+                        <div class="flex items-center justify-between">
+                            <label class="text-gray-300 text-xs font-medium">Drag & Shoot</label>
+                            <input type="checkbox" id="dragShoot" checked class="w-4 h-4 accent-green-500 cursor-pointer">
+                        </div>
+
+                        <!-- Aim Assist -->
+                        <div class="flex items-center justify-between">
+                            <label class="text-gray-300 text-xs font-medium">Aim Assist</label>
+                            <input type="checkbox" id="aimAssist" checked class="w-4 h-4 accent-blue-500 cursor-pointer">
+                        </div>
+
+                        <!-- Fire Button Size -->
+                        <div>
+                            <label class="text-gray-300 text-xs font-medium block mb-1">
+                                Fire Button: <span id="fireButtonValue">60</span>%
+                            </label>
+                            <input type="range" id="fireButton" min="40" max="80" value="60" class="w-full accent-red-500">
+                            <p id="fireButtonStatus" class="text-xs text-gray-500 mt-1">✅ perfect size for headshots</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="bg-gradient-to-br from-slate-700 to-gray-800 rounded-xl p-3 text-white border border-gray-600">
+                    <h4 class="font-bold mb-2 flex items-center gap-2 text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                        </svg>
+                        Device-Specific Tips
+                    </h4>
+                    <ul class="text-xs space-y-1">
+                        <li>• fire button: 50-70% works best on 6.1" screen</li>
+                        <li>• 60Hz display needs slightly higher sensitivity</li>
+                        <li>• 120Hz touch sampling gives you instant response</li>
+                        <li>• A15 Bionic handles Free Fire at max graphics</li>
+                        <li>• practice tracking at head level constantly</li>
+                        <li>• Japan model has locked camera shutter sound</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="md:col-span-3">
+                <div class="bg-gray-800 rounded-xl p-4 border border-gray-700">
+                    <h3 class="text-white font-bold mb-1 flex items-center gap-2 text-sm">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="22" y1="12" x2="18" y2="12"></line>
+                            <line x1="6" y1="12" x2="2" y2="12"></line>
+                            <line x1="12" y1="6" x2="12" y2="2"></line>
+                            <line x1="12" y1="22" x2="12" y2="18"></line>
+                        </svg>
+                        Your Custom Settings
+                    </h3>
+                    <p class="text-gray-400 text-xs mb-3" id="settingsSummary">Custom Room • aggressive • 2-Finger</p>
+
+                    <!-- Sensitivity Bars -->
+                    <div class="space-y-2" id="sensitivities"></div>
+
+                    <!-- HUD Settings -->
+                    <div class="mt-3 p-3 bg-gray-900/50 rounded border border-gray-700">
+                        <h4 class="text-white text-xs font-bold mb-2 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            </svg>
+                            Button Layout Tips
+                        </h4>
+                        <div class="text-xs text-gray-300 space-y-1">
+                            <p id="hudFire">• <strong>Fire Button:</strong> 60% ✅</p>
+                            <p>• <strong>Scope:</strong> position near your thumb reach</p>
+                            <p>• <strong>Transparency:</strong> around 50% for clarity</p>
+                            <p id="hudDrag">• <strong>Drag Shoot:</strong> turned on ✅</p>
+                        </div>
+                    </div>
+
+                    <!-- Technical Analysis -->
+                    <div class="mt-3 p-3 bg-gray-900 rounded border border-yellow-600/30">
+                        <h4 class="text-yellow-400 text-xs font-bold mb-2">Hardware Compensation Applied:</h4>
+                        <div class="text-xs text-gray-300 space-y-1">
+                            <p>• <strong class="text-green-400">PPI Boost:</strong> +40% (460 PPI vs standard 269)</p>
+                            <p>• <strong class="text-green-400">Touch Priority:</strong> +8% (iOS real-time processing)</p>
+                            <p>• <strong class="text-green-400">A15 Bionic:</strong> +5% (instant input handling)</p>
+                            <p>• <strong class="text-red-400">60Hz Penalty:</strong> -3% (no ProMotion)</p>
+                            <p class="text-yellow-400 font-bold mt-2">= Higher sensitivity for headshot precision</p>
+                        </div>
+                    </div>
+
+                    <!-- Calculation Breakdown -->
+                    <div class="mt-3 p-3 bg-gray-900 rounded border border-gray-700">
+                        <h4 class="text-white text-xs font-bold mb-2">Your Settings Breakdown:</h4>
+                        <div class="text-xs text-gray-400 space-y-1" id="calculations"></div>
+                    </div>
+
+                    <div class="mt-3 p-3 bg-slate-800 rounded border-l-4 border-slate-500">
+                        <p class="text-slate-200 text-xs">
+                            <strong class="text-slate-400">Technical Note:</strong> This calculator is engineered specifically for iPhone 13 MLNL3J/A (A2631 Japan variant). Settings account for 60Hz display limitation compensated by superior touch sampling and iOS optimization.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-4 bg-gray-800/50 border border-gray-700 rounded p-3">
+            <p class="text-gray-300 text-xs text-center">
+                iPhone 13 MLNL3J/A (Japan Market) • A2631 • NO ProMotion • 60Hz Optimized • 2025 Meta 📱
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const device = {
+            name: "iPhone 13 MLNL3J/A",
+            model: "A2631",
+            market: "Japan",
+            screenSize: 6.1,
+            touchRate: 120,
+            refreshRate: 60,
+            ram: 4,
+            PPI: 460,
+            chip: "A15 Bionic",
+            platform: "iOS",
+            hasProMotion: false
+        };
+
+        const baseProfiles = {
+            'custom-room': {
+                aggressive: { general: 100, red: 95, x2: 90, x4: 80, x8: 70, sniper: 65, free: 85 },
+                balanced: { general: 90, red: 85, x2: 80, x4: 70, x8: 60, sniper: 55, free: 75 },
+                sniper: { general: 80, red: 75, x2: 70, x4: 60, x8: 50, sniper: 45, free: 65 }
+            },
+            'clash-squad': {
+                aggressive: { general: 105, red: 100, x2: 95, x4: 85, x8: 75, sniper: 70, free: 90 },
+                balanced: { general: 95, red: 90, x2: 85, x4: 75, x8: 65, sniper: 60, free: 80 },
+                sniper: { general: 85, red: 80, x2: 75, x4: 65, x8: 55, sniper: 50, free: 70 }
+            }
+        };
+
+        const dragMultipliers = { slow: 0.90, medium: 1.0, fast: 1.10, veryfast: 1.18 };
+        const fingerMultipliers = { '2': 0.95, '3': 1.0, '4': 1.05 };
+
+        const sensLabels = [
+            { key: 'general', label: 'General Sensitivity', color: 'red' },
+            { key: 'red', label: 'Red Dot Sight', color: 'orange' },
+            { key: 'x2', label: '2x Scope', color: 'yellow' },
+            { key: 'x4', label: '4x Scope', color: 'green' },
+            { key: 'x8', label: '8x Scope', color: 'blue' },
+            { key: 'sniper', label: 'Sniper Scope', color: 'purple' },
+            { key: 'free', label: 'Free Look', color: 'pink' }
+        ];
+
+        function calculate() {
+            const mode = document.getElementById('mode').value;
+            const playStyle = document.getElementById('playStyle').value;
+            const fingerLayout = document.getElementById('fingerLayout').value;
+            const dragSpeed = document.getElementById('dragSpeed').value;
+            const quickSwitch = document.getElementById('quickSwitch').checked;
+            const autoHeadshot = document.getElementById('autoHeadshot').checked;
+            const dragShoot = document.getElementById('dragShoot').checked;
+            const aimAssist = document.getElementById('aimAssist').checked;
+            const fireButton = parseInt(document.getElementById('fireButton').value);
+
+            const ppiMultiplier = 1.40;
+            const touchPriorityBoost = 1.08;
+            const a15Boost = 1.05;
+            const refresh60Penalty = 0.97;
+            const quickSwitchBonus = quickSwitch ? 1.04 : 1.0;
+            const autoHeadshotBonus = autoHeadshot ? 1.06 : 1.0;
+            const dragShootBonus = dragShoot ? 1.05 : 1.0;
+            const aimAssistBonus = aimAssist ? 1.02 : 1.0;
+
+            const deviceBoost = (device.touchRate / 120) * (device.refreshRate / 60) * (device.screenSize / 6.5);
+            const base = baseProfiles[mode][playStyle];
+            const dragMult = dragMultipliers[dragSpeed];
+            const fingerMult = fingerMultipliers[fingerLayout];
+            const deviceMult = 0.82 + (deviceBoost * 0.18);
+            
+            const finalMult = dragMult * fingerMult * deviceMult * ppiMultiplier * 
+                             touchPriorityBoost * a15Boost * refresh60Penalty *
+                             quickSwitchBonus * autoHeadshotBonus * dragShootBonus * aimAssistBonus;
+
+            const sens = {};
+            sensLabels.forEach(s => {
+                sens[s.key] = Math.min(200, Math.max(s.key === 'general' ? 85 : s.key === 'free' ? 70 : 50, 
+                    Math.round(base[s.key] * finalMult)));
+            });
+
+            const modeName = mode === 'custom-room' ? 'Custom Room' : 'Clash Squad';
+            document.getElementById('settingsSummary').innerHTML = 
+                `${modeName} • ${playStyle} • ${fingerLayout}-Finger`;
+
+            const sensHTML = sensLabels.map(s => `
+                <div class="mb-3">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-white text-sm font-medium">${s.label}</span>
+                        <span class="text-2xl font-bold text-yellow-400">${sens[s.key]}</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="sens-bar h-2 rounded-full bg-${s.color}-500" style="width: ${(sens[s.key] / 200) * 100}%"></div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('sensitivities').innerHTML = sensHTML;
+
+            let calcHTML = `
+                <p>• base mode: ${mode} / ${playStyle}</p>
+                <p>• finger setup: ${fingerLayout} fingers (${fingerLayout === '2' ? '-5%' : fingerLayout === '3' ? 'normal' : '+5%'})</p>
+                <p>• aim speed: ${dragSpeed} (${((dragMult - 1) * 100).toFixed(0)}%)</p>
+            `;
+            if (quickSwitch) calcHTML += `<p class="text-purple-400">• quick swap: +4%</p>`;
+            if (autoHeadshot) calcHTML += `<p class="text-yellow-400">• headshot mode: +6%</p>`;
+            if (dragShoot) calcHTML += `<p class="text-green-400">• drag shoot: +5%</p>`;
+            if (aimAssist) calcHTML += `<p class="text-blue-400">• aim help: +2%</p>`;
+            
+            document.getElementById('calculations').innerHTML = calcHTML;
+
+            const fireStatus = fireButton >= 50 && fireButton <= 70 ? '✅' : '⚠️';
+            document.getElementById('hudFire').innerHTML = `• <strong>Fire Button:</strong> ${fireButton}% ${fireStatus}`;
+            document.getElementById('hudDrag').innerHTML = `• <strong>Drag Shoot:</strong> ${dragShoot ? 'turned on ✅' : 'turned off ❌'}`;
+        }
+
+        document.getElementById('mode').addEventListener('change', calculate);
+        document.getElementById('playStyle').addEventListener('change', calculate);
+        document.getElementById('fingerLayout').addEventListener('change', calculate);
+        document.getElementById('dragSpeed').addEventListener('change', calculate);
+        
+        document.getElementById('quickSwitch').addEventListener('change', (e) => {
+            document.getElementById('quickSwitchText').classList.toggle('hidden', !e.target.checked);
+            calculate();
+        });
+        
+        document.getElementById('autoHeadshot').addEventListener('change', (e) => {
+            document.getElementById('autoHeadshotText').classList.toggle('hidden', !e.target.checked);
+            calculate();
+        });
+        
+        document.getElementById('dragShoot').addEventListener('change', calculate);
+        document.getElementById('aimAssist').addEventListener('change', calculate);
+        
+        document.getElementById('fireButton').addEventListener('input', (e) => {
+            const val = e.target.value;
+            document.getElementById('fireButtonValue').textContent = val;
+            const status = val >= 50 && val <= 70 ? '✅ perfect size for headshots' : '⚠️ try 50-70% instead';
+            document.getElementById('fireButtonStatus').textContent = status;
+        });
+
+        calculate();
+    </script>
+</body>
+</html>
